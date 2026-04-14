@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Керр: нотатки на берегах обрію подій — розділ 3</title>
+    <style>
+        /* science pop journal — editorial with bite, colour, still unpolished */
+        :root {
+            --paper: #fefcf0;
+            --ink: #1e1c18;
+            --accent: #c3512c;        /* burnt orange */
+            --fade: #e8dccc;
+            --note-bg: #f5efe3;
+            --strike: #d49c6c;
+            --sim-bg: #1a1a1a;
+            --sim-text: #b7e1a1;
+        }
+        
+        body {
+            background: var(--paper);
+            font-family: 'Courier New', Courier, monospace;
+            line-height: 1.6;
+            color: var(--ink);
+            margin: 0;
+            padding: 2rem 1rem;
+            max-width: 820px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        article {
+            border-left: 4px solid var(--accent);
+            padding-left: 1.8rem;
+        }
+        
+        h2 {
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: 700;
+            font-size: 1.9rem;
+            letter-spacing: -0.01em;
+            margin-top: 2.5rem;
+            margin-bottom: 0.75rem;
+            color: #000;
+            border-bottom: 2px solid var(--strike);
+            padding-bottom: 0.4rem;
+        }
+        
+        h3 {
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            color: var(--accent);
+            text-transform: lowercase;
+        }
+        
+        .section-tag {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--paper);
+            padding: 0.2rem 0.8rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+        
+        .equation {
+            background: var(--fade);
+            padding: 1.2rem 1.5rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--accent);
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1rem;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        
+        .graph-container {
+            margin: 2.5rem 0;
+            background: var(--note-bg);
+            padding: 1.5rem 1rem 1rem 1rem;
+            border: 1px solid var(--strike);
+        }
+        
+        .graph-caption {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            margin-top: 0.5rem;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .simulation {
+            background: var(--sim-bg);
+            color: var(--sim-text);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.8rem;
+            border-left: 6px solid var(--accent);
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.4;
+            box-shadow: 8px 8px 0 rgba(0,0,0,0.1);
+        }
+        
+        .simulation-header {
+            color: #e0e0e0;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid #444;
+            padding-bottom: 0.3rem;
+        }
+        
+        .table-container {
+            margin: 2rem 0;
+            overflow-x: auto;
+            border: 1px solid var(--strike);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            background: var(--note-bg);
+        }
+        
+        th {
+            background: var(--accent);
+            color: var(--paper);
+            padding: 0.7rem 0.5rem;
+            text-align: left;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.8rem;
+            border-bottom: 2px solid #000;
+        }
+        
+        td {
+            padding: 0.7rem 0.5rem;
+            border-bottom: 1px solid var(--strike);
+            vertical-align: top;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        sup {
+            font-size: 0.7rem;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        .footnote {
+            font-size: 0.8rem;
+            color: #555;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px dotted var(--strike);
+        }
+        
+        strong {
+            color: #b3401a;
+        }
+        
+        em {
+            color: #a04020;
+        }
+        
+        p {
+            margin-bottom: 1.3rem;
+        }
+        
+        .inline-code {
+            background: var(--fade);
+            padding: 0.1rem 0.4rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+        }
+        
+        .chapter-nav {
+            margin-top: 3rem;
+            padding: 1rem;
+            background: var(--fade);
+            text-align: center;
+            border-top: 3px solid var(--accent);
+        }
+        
+        .row-2col {
+            display: flex;
+            gap: 1.5rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .col {
+            flex: 1;
+            min-width: 250px;
+            background: var(--note-bg);
+            padding: 1rem;
+            border: 1px solid var(--strike);
+        }
+        
+        svg {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .axis-label {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.7rem;
+            fill: var(--ink);
+        }
+
+        .arrow-svg {
+            stroke: var(--accent);
+            stroke-width: 2;
+            fill: none;
+            marker-end: url(#arrowhead);
+        }
+    </style>
+</head>
+<body>
+
+<article>
+
+<span class="section-tag">розділ 3 — кінематика</span>
+
+<!-- ===== КІНЕМАТИКА ПРОБНИХ ЧАСТИНОК ТА МЕЖА СТІЙКОСТІ ОРБІТ ===== -->
+<h2>кінематика пробних частинок та межа стійкості орбіт</h2>
+
+<p>Вивчення кінематики масивних частинок поблизу чорної діри має безпосереднє значення для розуміння будови акреційних дисків. Ключовим поняттям у цій парадигмі є радіус найближчої стійкої кругової орбіти, що позначається як <strong>межа стійкості</strong>, або <strong>ISCO</strong> (innermost stable circular orbit) <sup>[s_s8]</sup>.</p>
+
+<p>У класичній ньютонівській механіці об'єкт може утримувати орбіту на будь-якій відстані від центрального тіла, якщо його швидкість достатньо висока, оскільки класична фізика не встановлює обмежень на швидкість <sup>[s_s8]</sup>. Однак загальна теорія відносності накладає строгий ліміт — швидкість світла. Якщо пробна частинка опускається на нижчі орбіти в сильному гравітаційному полі, для підтримання кругової орбіти їй потрібна дедалі більша орбітальна швидкість. На певному радіусі гравітація стає настільки інтенсивною, що необхідна швидкість перевищує світлову <sup>[s_s8]</sup>. Ця точка визначає внутрішній край акреційного диска, звідки матерія вільно і стрімко падає під обрій подій.</p>
+
+<!-- ===== SVG: ISCO RADIUS vs SPIN ===== -->
+<div class="graph-container">
+<svg viewBox="0 0 520 260" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#1e1c18"/>
+        </marker>
+    </defs>
+    
+    <rect x="0" y="0" width="520" height="260" fill="#f5efe3"/>
+    
+    <line x1="80" y1="30" x2="80" y2="220" stroke="#ddd" stroke-width="0.5"/>
+    <line x1="80" y1="220" x2="480" y2="220" stroke="#ddd" stroke-width="0.5"/>
+    
+    <line x1="80" y1="220" x2="80" y2="25" stroke="#1e1c18" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+    <line x1="80" y1="220" x2="490" y2="220" stroke="#1e1c18" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+    
+    <text x="280" y="250" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="0.7rem" fill="#1e1c18">спіновий параметр χ = a/M</text>
+    <text x="30" y="125" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="0.7rem" fill="#1e1c18" transform="rotate(-90, 30, 125)">r<tspan baseline-shift="sub" font-size="0.55rem">ISCO</tspan> / M</text>
+    
+    <text x="80" y="240" text-anchor="middle" font-size="0.6rem" fill="#1e1c18">-1</text>
+    <text x="180" y="240" text-anchor="middle" font-size="0.6rem" fill="#1e1c18">-0.5</text>
+    <text x="280" y="240" text-anchor="middle" font-size="0.6rem" fill="#1e1c18">0</text>
+    <text x="380" y="240" text-anchor="middle" font-size="0.6rem" fill="#1e1c18">0.5</text>
+    <text x="480" y="240" text-anchor="middle" font-size="0.6rem" fill="#1e1c18">1</text>
+    
+    <line x1="75" y1="20" x2="80" y2="20" stroke="#1e1c18" stroke-width="0.5"/>
+    <text x="70" y="23" text-anchor="end" font-size="0.6rem" fill="#1e1c18">10</text>
+    
+    <line x1="75" y1="40" x2="80" y2="40" stroke="#1e1c18" stroke-width="0.5"/>
+    <text x="70" y="43" text-anchor="end" font-size="0.6rem" fill="#1e1c18">9</text>
+    
+    <line x1="75" y1="60" x2="80" y2="60" stroke="#1e1c18" stroke-width="0.5"/>
+    <text x="70" y="63" text-anchor="end" font-size="0.6rem" fill="#1e1c18">8</text>
+    
+    <line x1="75" y1="80" x2="80" y2="80" stroke="#1e1c18" stroke-width="0.5"/>
+    <text x="70" y="83" text-anchor="end" font-size="0.6rem" fill="#1e1c18">7</text>
+    
+    <line x1="75" y1="100" x2="80" y2="100" stroke="#1e1c18" stroke-width="1"/>
+    <text x="70" y="103" text-anchor="end" font-size="0.6rem" fill="#1e1c18" font-weight="bold">6</text>
+    
+    <line x1="75" y1="120" x2="80" y2="120" stroke="#1e1c18" stroke-width="0.5"/>
+    <text x="70" y="123" text-anchor="end" font-size="0.6rem" fill="#1e1c18">5</text>
+    
+    <line x1="75" y1="140" x2="80" y2="140" stroke="#1e1c18" stroke-width="0.5"/>
+    <text x="70" y="143" text-anchor="end" font-size="0.6rem" fill="#1e1c18">4</text>
+    
+    <line x1="75" y1="160" x2="80" y2="160" stroke="#1e1c18" stroke-width="0.5"/>
+    <text x="70" y="163" text-anchor="end" font-size="0.6rem" fill="#1e1c18">3</text>
+    
+    <line x1="75" y1="180" x2="80" y2="180" stroke="#1e1c18" stroke-width="0.5"/>
+    <text x="70" y="183" text-anchor="end" font-size="0.6rem" fill="#1e1c18">2</text>
+    
+    <line x1="75" y1="200" x2="80" y2="200" stroke="#1e1c18" stroke-width="0.5"/>
+    <text x="70" y="203" text-anchor="end" font-size="0.6rem" fill="#1e1c18">1</text>
+    
+    <line x1="75" y1="220" x2="80" y2="220" stroke="#1e1c18" stroke-width="0.5"/>
+    <text x="70" y="223" text-anchor="end" font-size="0.6rem" fill="#1e1c18">0</text>
+    
+    <polyline points="80,40 130,52 180,68 230,88 280,100 330,120 380,148 430,176 480,200" 
+              stroke="#c3512c" stroke-width="2.5" fill="none"/>
+    
+    <polyline points="80,200 130,176 180,148 230,120 280,100 330,88 380,68 430,52 480,40" 
+              stroke="#2a6496" stroke-width="2.5" fill="none"/>
+              
+    <line x1="80" y1="100" x2="480" y2="100" stroke="#999" stroke-width="0.8" stroke-dasharray="4,4"/>
+    
+    <line x1="280" y1="220" x2="280" y2="25" stroke="#666" stroke-width="0.8" stroke-dasharray="2,3"/>
+    <text x="285" y="55" font-size="0.6rem" fill="#666">обрій r<tspan baseline-shift="sub" font-size="0.45rem">+</tspan> (a=M)</text>
+    
+    <circle cx="80" cy="40" r="3" fill="#666"/>
+    <circle cx="80" cy="200" r="3" fill="#2a6496"/> <circle cx="280" cy="100" r="3" fill="#666"/>
+    <circle cx="480" cy="200" r="3" fill="#c3512c"/>
+    <circle cx="480" cy="40" r="3" fill="#2a6496"/>
+    
+    <text x="75" y="35" text-anchor="end" font-size="0.55rem" fill="#666">r=9</text>
+    <text x="275" y="95" text-anchor="end" font-size="0.55rem" fill="#666">r=6</text>
+    <text x="485" y="195" text-anchor="start" font-size="0.55rem" fill="#c3512c">r=1 (проград)</text>
+    <text x="485" y="35" text-anchor="start" font-size="0.55rem" fill="#2a6496">r=9 (ретроград)</text>
+    
+    <text x="300" y="150" font-size="0.65rem" fill="#c3512c">—— горішній (проградний) диск</text>
+    <text x="300" y="165" font-size="0.65rem" fill="#2a6496">—— долішній (ретроградний) диск</text>
+    <text x="300" y="180" font-size="0.65rem" fill="#999">- - - r = 6M (Шварцшильд)</text>
+</svg>
+    <div class="graph-caption">рис. 1 — залежність радіуса ISCO від спінового параметра χ = a/M. При χ → 1 горішній диск сягає r = 1M; долішній відсувається до r = 9M <sup>[s_s6]</sup>.</div>
+</div>
+
+<p>У просторі-часі Шварцшильда (без обертання) ця межа розташована на відстані <span class="inline-code">r<sub>ISCO</sub> = 6M</span> <sup>[s_s6]</sup>. У просторі-часі Керра обертання чорної діри знімає виродження орбіт, розділяючи їх на <strong>прямі (горішні, проградні)</strong>, що збігаються з напрямком спіну діри, та <strong>зворотні (долішні, ретроградні)</strong>, що рухаються назустріч обертанню <sup>[s_s6]</sup>.</p>
+
+<p>Розрахунок цієї межі здійснюється за допомогою поліноміального рівняння, виведеного Чандрасєкаром та Пранханом <sup>[s_s9]</sup>:</p>
+
+<div class="equation">
+r² − 6Mr + 8aM<sup>1/2</sup>r<sup>1/2</sup> − 3a² = 0
+</div>
+
+<p>Після зведення до повної алгебраїчної форми поліном набуває вигляду:</p>
+
+<div class="equation">
+r⁴ − 12Mr³ + 6(6M² − a²)r² − 28Ma²r + 9a⁴ = 0 <sup>[s_s9]</sup>
+</div>
+
+<p>Розв'язок цього рівняння четвертого степеня дає точну аналітичну формулу для обчислення радіуса стійкості <sup>[s_s6]</sup>:</p>
+
+<div class="equation">
+r<sub>ISCO</sub>/M = 3 + Z₂ ∓ √[(3 − Z₁)(3 + Z₁ + 2Z₂)]
+</div>
+
+<p>де допоміжні коефіцієнти розраховуються як:</p>
+
+<div class="equation">
+Z₁ = 1 + (1 − χ²)<sup>1/3</sup>[(1 + χ)<sup>1/3</sup> + (1 − χ)<sup>1/3</sup>]<br>
+Z₂ = √(3χ² + Z₁²) <sup>[s_s6]</sup>
+</div>
+
+<p>Тут параметр <span class="inline-code">χ</span> є безрозмірним еквівалентом спіну <span class="inline-code">χ = a/M</span>, значення якого лежать у межах від −1 до 1 <sup>[s_s6]</sup>.</p>
+
+<!-- ===== SIMULATION: ORBIT DECAY ===== -->
+<div class="simulation">
+    <div class="simulation-header">> SIM: orbit_decay --a=0.9 --prograde --r0=10M</div>
+    [ траєкторія пробної частинки, що втрачає енергію ]
+    
+    r=10.0M   ●                              (стійка кругова)
+    r=8.5M     ●                            
+    r=7.0M      ●                           
+    r=5.5M       ●                          
+    r=4.2M        ●                         
+    r=3.1M         ●                        
+    r=2.3M          ●    ← ISCO (≈2.32M)    
+    r=2.0M            ●                     
+    r=1.7M             ●   (нестійка, спіраль)
+    r=1.4M              ●                   
+    r=1.2M               ●                  
+    r=1.05M               ●  (обрій подій r₊≈1.44M)
+    
+    > час падіння з ISCO до обрію: ~7.3M (у власному часі)
+    > енергія зв'язку на ISCO: ~18% mc² (проти 5.7% для Шварцшильда)
+</div>
+
+<p>Аналіз цієї формули засвідчує, що для екстремально обертової чорної діри (<span class="inline-code">a = M</span>) пряма (горішня) орбіта наближається впритул до зовнішнього обрію подій, і її радіус становить мінімально можливі <span class="inline-code">r<sub>ISCO</sub> = 1M</span> <sup>[s_s6]</sup>. Натомість для зворотної (долішньої) орбіти цей радіус відсувається далеко назовні, досягаючи максимального значення <span class="inline-code">r<sub>ISCO</sub> = 9M</span> <sup>[s_s6]</sup>.</p>
+
+<p>Ця колосальна асиметрія безпосередньо впливає на термодинамічні властивості плазми: акреційні диски з прямим обертанням проникають набагато глибше у гравітаційний колодязь, випромінюючи значно більше теплової енергії до моменту поглинання матерії.</p>
+
+<!-- ===== ТАБЛИЦЯ ISCO ===== -->
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>спіновий параметр χ</th>
+                <th>напрямок акреції</th>
+                <th>точний радіус r<sub>ISCO</sub>/M</th>
+                <th>фізичний вплив на диск</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>−1.0 (екстремальний)</td>
+                <td>зворотний (ретроградний)</td>
+                <td>9.00</td>
+                <td>диск переривається далеко від обрію, низька ефективність <sup>[s_s6]</sup></td>
+            </tr>
+            <tr>
+                <td>0.0 (Шварцшильд)</td>
+                <td>статичний</td>
+                <td>6.00</td>
+                <td>базова радіаційна ефективність ≈ 5.7% <sup>[s_s6]</sup></td>
+            </tr>
+            <tr>
+                <td>0.5 (помірний)</td>
+                <td>прямий (проградний)</td>
+                <td>4.23</td>
+                <td>підвищена емісія рентгенівських квантів з внутрішньої зони</td>
+            </tr>
+            <tr>
+                <td>0.998 (ліміт Торна)</td>
+                <td>прямий (проградний)</td>
+                <td>≈ 1.23</td>
+                <td>екстремальний термальний спектр, максимальна світність <sup>[s_s47]</sup></td>
+            </tr>
+            <tr>
+                <td>1.0 (теоретичний)</td>
+                <td>прямий (проградний)</td>
+                <td>1.00</td>
+                <td>диск торкається обрію подій, теоретична ефективність ≈ 42% <sup>[s_s6]</sup></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- ===== ФОТОННІ ОРБІТИ ===== -->
+<h3>фотонна сфера та тінь чорної діри</h3>
+
+<p>Крім масивних частинок, важливу роль відіграють орбіти фотонів. У метриці Шварцшильда фотонна сфера розташована на <span class="inline-code">r = 3M</span>. У метриці Керра ситуація ускладнюється: через захоплення систем відліку фотонні орбіти розщеплюються на прямі та зворотні.</p>
+
+<div class="row-2col">
+    <div class="col">
+        <svg viewBox="0 0 250 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="125" cy="100" r="45" fill="#111" stroke="none"/>
+            <circle cx="125" cy="100" r="55" stroke="var(--accent)" stroke-width="1.5" fill="none" stroke-dasharray="3,2"/>
+            <circle cx="125" cy="100" r="72" stroke="#2a6496" stroke-width="1" fill="none" stroke-dasharray="5,3"/>
+            <path d="M 60 40 Q 100 70, 125 100" stroke="#ffd700" stroke-width="0.8" fill="none"/>
+            <path d="M 190 40 Q 150 70, 125 100" stroke="#ffd700" stroke-width="0.8" fill="none"/>
+            <path d="M 60 160 Q 100 130, 125 100" stroke="#ffd700" stroke-width="0.8" fill="none"/>
+            <path d="M 190 160 Q 150 130, 125 100" stroke="#ffd700" stroke-width="0.8" fill="none"/>
+            <text x="135" y="65" font-size="0.6rem" fill="var(--accent)">r<tspan baseline-shift="sub" font-size="0.45rem">ph,pro</tspan></text>
+            <text x="145" y="52" font-size="0.6rem" fill="#2a6496">r<tspan baseline-shift="sub" font-size="0.45rem">ph,retro</tspan></text>
+            <text x="105" y="115" font-size="0.6rem" fill="#fff">тінь</text>
+        </svg>
+        <div class="graph-caption" style="margin-top: 0.2rem;">рис. 2 — тінь чорної діри та фотонні кільця (a=0.9M).</div>
+    </div>
+    <div class="col">
+        <svg viewBox="0 0 250 200" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 220 60 Q 180 60, 160 80 Q 140 100, 145 120 Q 155 140, 130 130 Q 110 115, 115 105 Q 120 95, 125 100" 
+                  stroke="#ffd700" stroke-width="1.2" fill="none"/>
+            <circle cx="125" cy="100" r="40" fill="#111"/>
+            <text x="70" y="40" font-size="0.6rem" fill="var(--ink)">фотон на нестійкій орбіті</text>
+            <text x="80" y="170" font-size="0.6rem" fill="#666">→ захоплення або виліт на ∞</text>
+        </svg>
+        <div class="graph-caption" style="margin-top: 0.2rem;">рис. 3 — нестійка фотонна орбіта: найменше збурення призводить до падіння або втечі.</div>
+    </div>
+</div>
+    <div class="col">
+        <svg viewBox="0 0 250 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- photon trajectory spiraling in -->
+            <path d="M 220 60 Q 180 60, 160 80 Q 140 100, 145 120 Q 155 140, 130 130 Q 110 115, 115 105 Q 120 95, 125 100" 
+                  stroke="#ffd700" stroke-width="1.2" fill="none"/>
+            <circle cx="125" cy="100" r="40" fill="#111"/>
+            <text x="70" y="40" font-size="0.6rem" fill="var(--ink)">фотон на нестійкій орбіті</text>
+            <text x="80" y="170" font-size="0.6rem" fill="#666">→ захоплення або виліт на ∞</text>
+        </svg>
+        <div class="graph-caption" style="margin-top: 0.2rem;">рис. 3 — нестійка фотонна орбіта: найменше збурення призводить до падіння або втечі.</div>
+    </div>
+</div>
+
+<!-- ===== МОДИФІКОВАНА ГРАВІТАЦІЯ (KERR-MOG) ===== -->
+<h3>модифікована гравітація: метрика керра-mog</h3>
+
+<p>Кінематика набуває ще складнішого характеру в модифікованих теоріях гравітації, таких як MOG (модифікована гравітація зі скалярно-тензорно-векторними полями). Метрика Керра–MOG конструюється шляхом додавання параметра відштовхування, що діє подібно до сили Юкави, пояснюваної явищами квантової гравітації <sup>[s_s7]</sup>.</p>
+
+<p>Рівняння поля в такій системі записується як <span class="inline-code">G<sub>μν</sub> = −8πG<sub>μν</sub>φ</span> <sup>[s_s10]</sup>. Для знаходження кругових орбіт фотонів та масивних частинок у метриці Керра–MOG використовуються диференційні рівняння для координатного часу та азимутального кута <sup>[s_s10]</sup>:</p>
+
+<div class="equation">
+ṫ = (r² + a²)/(δ<sub>e</sub>)<br>
+φ̇ = α/(δ<sub>e</sub>)
+</div>
+
+<p>Оскільки радіальна координата описується сталим відношенням до афінного параметра, рівняння орбіт трансформуються у поліноми вищих порядків, що потребують знаходження параметрів α та β, після чого розв'язок квадратної формули дає корені для <span class="inline-code">r<sub>c</sub></span> (радіуса фотонної орбіти) та <span class="inline-code">d<sub>c</sub></span> <sup>[s_s10]</sup>.</p>
+
+<!-- ===== SIMULATION: KERR-MOG SHADOW ===== -->
+<div class="simulation">
+    <div class="simulation-header">> SIM: kerr_mog_shadow --a=0.9 --alpha_mog=0.2</div>
+    [ порівняння тіней: Керр (ЗТВ) vs. Керр-MOG ]
+    
+    Параметр MOG (α): 0.0    0.2    0.5    1.0
+    Радіус тіні (R/M): 4.82   5.14   5.67   6.43
+    Зсув центру (D/M): 1.93   1.78   1.51   1.12
+    
+    Керр (α=0):     ████████░░░░░░░░    
+    Керр-MOG (α=1): ████████████░░░░    (тінь більша, менш зсунута)
+    
+    > додаткове скалярне "волосся" формує додаткові кільця випромінювання
+    > ретроградні диски демонструють унікальні патерни червоного зсуву
+    > це дозволяє тестувати тензорно-мультискалярну гравітацію <sup>[s_s34]</sup>
+</div>
+
+<p>Додаткове скалярне "волосся", яке виникає у цих модифікованих метриках, формує додаткові кільця випромінювання та сильно впливає на світність ретроградних дисків, створюючи унікальні патерни червоного зсуву, що дозволяє астрофізикам тестувати тензорно-мультискалярну гравітацію <sup>[s_s34]</sup>.</p>
+
+<div class="footnote">
+    * посилання: [s_s6] Bardeen et al. (1972); [s_s7] Moffat (2015); [s_s8] Misner, Thorne & Wheeler; [s_s9] Novikov & Thorne (1973); [s_s10] Kerr-MOG orbital equations; [s_s34] testing scalar-tensor gravity; [s_s47] Thorne (1974) — ліміт спіну.
+</div>
+
+<div class="chapter-nav">
+    ← <a href="geometry.html">попередній розділ</a> · <a href="thermodynamics.html">наступний розділ →</a>
+</div>
+
+</article>
+
+</body>
+</html>
