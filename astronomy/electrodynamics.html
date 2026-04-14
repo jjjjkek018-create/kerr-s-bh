@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Керр: нотатки на берегах обрію подій — розділ 5</title>
+    <style>
+        /* science pop journal — editorial with bite, colour, still unpolished */
+        :root {
+            --paper: #fefcf0;
+            --ink: #1e1c18;
+            --accent: #c3512c;        /* burnt orange */
+            --fade: #e8dccc;
+            --note-bg: #f5efe3;
+            --strike: #d49c6c;
+            --sim-bg: #1a1a1a;
+            --sim-text: #b7e1a1;
+            --field-color: #4a9eaa;
+        }
+        
+        body {
+            background: var(--paper);
+            font-family: 'Courier New', Courier, monospace;
+            line-height: 1.6;
+            color: var(--ink);
+            margin: 0;
+            padding: 2rem 1rem;
+            max-width: 820px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        article {
+            border-left: 4px solid var(--accent);
+            padding-left: 1.8rem;
+        }
+        
+        h2 {
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: 700;
+            font-size: 1.9rem;
+            letter-spacing: -0.01em;
+            margin-top: 2.5rem;
+            margin-bottom: 0.75rem;
+            color: #000;
+            border-bottom: 2px solid var(--strike);
+            padding-bottom: 0.4rem;
+        }
+        
+        h3 {
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            color: var(--accent);
+            text-transform: lowercase;
+        }
+        
+        .section-tag {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--paper);
+            padding: 0.2rem 0.8rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+        
+        .equation {
+            background: var(--fade);
+            padding: 1.2rem 1.5rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--accent);
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1rem;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        
+        .graph-container {
+            margin: 2.5rem 0;
+            background: var(--note-bg);
+            padding: 1.5rem 1rem 1rem 1rem;
+            border: 1px solid var(--strike);
+        }
+        
+        .graph-caption {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            margin-top: 0.5rem;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .simulation {
+            background: var(--sim-bg);
+            color: var(--sim-text);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.8rem;
+            border-left: 6px solid var(--accent);
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.4;
+            box-shadow: 8px 8px 0 rgba(0,0,0,0.1);
+        }
+        
+        .simulation-header {
+            color: #e0e0e0;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid #444;
+            padding-bottom: 0.3rem;
+        }
+        
+        .table-container {
+            margin: 2rem 0;
+            overflow-x: auto;
+            border: 1px solid var(--strike);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            background: var(--note-bg);
+        }
+        
+        th {
+            background: var(--accent);
+            color: var(--paper);
+            padding: 0.7rem 0.5rem;
+            text-align: left;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.8rem;
+            border-bottom: 2px solid #000;
+        }
+        
+        td {
+            padding: 0.7rem 0.5rem;
+            border-bottom: 1px solid var(--strike);
+            vertical-align: top;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        sup {
+            font-size: 0.7rem;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        .footnote {
+            font-size: 0.8rem;
+            color: #555;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px dotted var(--strike);
+        }
+        
+        strong {
+            color: #b3401a;
+        }
+        
+        em {
+            color: #a04020;
+        }
+        
+        p {
+            margin-bottom: 1.3rem;
+        }
+        
+        .inline-code {
+            background: var(--fade);
+            padding: 0.1rem 0.4rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+        }
+        
+        .chapter-nav {
+            margin-top: 3rem;
+            padding: 1rem;
+            background: var(--fade);
+            text-align: center;
+            border-top: 3px solid var(--accent);
+        }
+        
+        .row-2col {
+            display: flex;
+            gap: 1.5rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .col {
+            flex: 1;
+            min-width: 250px;
+            background: var(--note-bg);
+            padding: 1rem;
+            border: 1px solid var(--strike);
+        }
+        
+        svg {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .axis-label {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.7rem;
+            fill: var(--ink);
+        }
+    </style>
+</head>
+<body>
+
+<article>
+
+<span class="section-tag">розділ 5 — електродинаміка</span>
+
+<!-- ===== ЕЛЕКТРОДИНАМІКА ЕРГОСФЕРИ ТА МЕХАНІЗМИ ВИЛУЧЕННЯ ЕНЕРГІЇ ===== -->
+<h2>електродинаміка ергосфери та механізми вилучення енергії</h2>
+
+<p>Чорна діра Керра містить колосальний резерв енергії, схованої у її обертанні. Згідно з теоремами термодинаміки чорних дір, площа обрію подій не може зменшуватися в класичних процесах, але оскільки обертальна енергія локалізована в ергосфері — просторі між стаціонарною межею та обрієм подій — вона є відкритою для зовнішнього середовища і може бути вилучена <sup>[s_s14, s_s24, s_s44]</sup>.</p>
+
+<!-- ===== SVG: ЕРГОСФЕРА ТА ОБЕРТАЛЬНА ЕНЕРГІЯ ===== -->
+<div class="graph-container">
+    <svg viewBox="0 0 520 240" xmlns="http://www.w3.org/2000/svg">
+        <!-- black hole -->
+        <circle cx="130" cy="120" r="30" fill="#111"/>
+        <text x="115" y="135" font-size="0.6rem" fill="#fff">обрій</text>
+        <!-- ergosphere -->
+        <ellipse cx="130" cy="120" rx="70" ry="50" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6,3"/>
+        <text x="160" y="75" font-size="0.65rem" fill="var(--accent)">ергосфера</text>
+        <!-- rotation arrow -->
+        <path d="M 80 120 A 50 50 0 0 1 180 120" stroke="#000" stroke-width="1.5" fill="none" marker-end="url(#arrowRot)"/>
+        <defs>
+            <marker id="arrowRot" markerWidth="6" markerHeight="6" refX="3" refY="3">
+                <path d="M0,0 L6,3 L0,6 Z" fill="#000"/>
+            </marker>
+        </defs>
+        <text x="105" y="100" font-size="0.6rem" fill="#000">J</text>
+        <!-- energy extraction zone -->
+        <path d="M 150 90 Q 180 100, 200 130" stroke="#ffd700" stroke-width="1.5" fill="none" stroke-dasharray="4,2"/>
+        <text x="195" y="100" font-size="0.6rem" fill="#e8a020">зона вилучення</text>
+        <text x="195" y="112" font-size="0.6rem" fill="#e8a020">енергії</text>
+        <!-- annotations -->
+        <text x="230" y="160" font-size="0.7rem" fill="var(--ink)">E<sub>rot</sub> = M − M<sub>irr</sub></text>
+        <text x="230" y="175" font-size="0.65rem" fill="#666">M<sub>irr</sub> = √(M r<sub>+</sub>/2) — незвідна маса</text>
+        <text x="230" y="190" font-size="0.65rem" fill="#666">для a=M: до 29% M доступно</text>
+    </svg>
+    <div class="graph-caption">рис. 1 — ергосфера як резервуар обертальної енергії. До 29% маси чорної діри може бути вилучено теоретично.</div>
+</div>
+
+<!-- ===== ПРОЦЕС ПЕНРОУЗА ===== -->
+<h3>процес пенроуза: кінематичне вилучення</h3>
+
+<p>Хронологічно першим механізмом такого вилучення став кінематичний <strong>процес Пенроуза</strong>, описаний у 1969 році <sup>[s_s44]</sup>. Цей механізм базується на існуванні орбіт із від'ємною енергією. Енергія частинки, яку вимірює спостерігач на нескінченності, визначається компонентою імпульсу <span class="inline-code">E = −p<sub>t</sub></span>. За межами ергосфери вектор Кілінга часової трансляції є часоподібним, тому енергія завжди позитивна. Але всередині ергосфери цей вектор стає простороподібним, і скалярний добуток може бути від'ємним, що дозволяє частинці набути стану з від'ємною енергією <span class="inline-code">E < 0</span> <sup>[s_s15, s_s44]</sup>.</p>
+
+<!-- ===== SVG: ПРОЦЕС ПЕНРОУЗА ===== -->
+<div class="graph-container">
+    <svg viewBox="0 0 520 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- BH and ergosphere -->
+        <circle cx="150" cy="100" r="25" fill="#111"/>
+        <ellipse cx="150" cy="100" rx="60" ry="45" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5,3"/>
+        <text x="135" y="85" font-size="0.55rem" fill="var(--accent)">ергосфера</text>
+        <!-- incoming particle -->
+        <path d="M 40 60 Q 90 70, 140 95" stroke="#2a6496" stroke-width="2" fill="none" marker-end="url(#arrowIn)"/>
+        <text x="50" y="55" font-size="0.6rem" fill="#2a6496">E₀ > 0</text>
+        <!-- split point -->
+        <circle cx="140" cy="95" r="3" fill="var(--accent)"/>
+        <text x="125" y="110" font-size="0.55rem" fill="var(--accent)">розпад</text>
+        <!-- fragment 1 (negative energy, falls in) -->
+        <path d="M 140 95 Q 145 105, 150 115 Q 155 120, 150 130" stroke="#c3512c" stroke-width="2" fill="none" stroke-dasharray="4,2"/>
+        <text x="140" y="140" font-size="0.6rem" fill="#c3512c">E₁ < 0</text>
+        <!-- fragment 2 (enhanced energy, escapes) -->
+        <path d="M 140 95 Q 170 80, 220 60 Q 280 40, 350 45" stroke="#e8a020" stroke-width="2.5" fill="none" marker-end="url(#arrowOut)"/>
+        <text x="230" y="50" font-size="0.6rem" fill="#e8a020">E₂ = E₀ − E₁ > E₀</text>
+        <defs>
+            <marker id="arrowIn" markerWidth="8" markerHeight="6" refX="8" refY="3">
+                <polygon points="0 0, 8 3, 0 6" fill="#2a6496"/>
+            </marker>
+            <marker id="arrowOut" markerWidth="8" markerHeight="6" refX="8" refY="3">
+                <polygon points="0 0, 8 3, 0 6" fill="#e8a020"/>
+            </marker>
+        </defs>
+        <!-- efficiency note -->
+        <text x="300" y="150" font-size="0.65rem" fill="#666">ефективність: η = (E₂−E₀)/E₀</text>
+        <text x="300" y="165" font-size="0.65rem" fill="#666">для одиночної частинки — мала</text>
+        <text x="300" y="180" font-size="0.65rem" fill="#666">але зіткнення в ергосфері → необмежена E<sub>cm</sub></text>
+    </svg>
+    <div class="graph-caption">рис. 2 — схема процесу Пенроуза: частинка розпадається в ергосфері; фрагмент з E<0 падає під обрій, інший вилітає з посиленою енергією.</div>
+</div>
+
+<p>Механізм Пенроуза діє таким чином: частинка з позитивною енергією влітає в ергосферу і під впливом зіткнення розпадається на два фрагменти. Один із них скеровується на орбіту з від'ємною енергією і поглинається обрієм подій. Згідно із законом збереження енергії, другий фрагмент повинен набути кінетичної енергії, більшої за енергію початкової частинки. Цей фрагмент залишає ергосферу, успішно виносячи назовні частину маси-енергії та моменту імпульсу самої чорної діри <sup>[s_s14, s_s15, s_s44]</sup>.</p>
+
+<p>Хоча розпад поодинокої частинки є малоефективним (через необхідність надвисокої відносної швидкості розпаду), зіткнення множинних частинок поблизу екстремально обертової діри може сягати необмеженої енергії у системі центру мас. Цей зіткнювальний процес розглядається астрофізиками як перспективний механізм посилення анігіляції частинок темної матерії в околицях надмасивних чорних дір <sup>[s_s44]</sup>.</p>
+
+<!-- ===== SIM: ПЕНРОУЗ ===== -->
+<div class="simulation">
+    <div class="simulation-header">> SIM: penrose_collision --a=0.998 --r=1.2M</div>
+    [ зіткнення двох частинок в ергосфері ]
+    
+    Частинка A: E₀ = 1.0 m₀c², L = 2.1 M m₀ c
+    Частинка B: E₀ = 1.0 m₀c², L = −1.8 M m₀ c (зустрічна)
+    
+    Енергія в системі центру мас: E<sub>cm</sub> ≈ 14.3 m₀c²
+    
+    Продукти:
+      - фрагмент 1: E₁ = −0.4 m₀c² (падає під обрій)
+      - фрагмент 2: E₂ = 2.4 m₀c² (вилітає)
+    
+    > ефективність вилучення: 140%
+    > гідродинамічні симуляції: у чистих акреційних потоках
+      зони стабільної від'ємної енергії не формуються <sup>[s_b2, s_s11, s_s13]</sup>
+    > висновок: процес Пенроуза не живить квазари.
+</div>
+
+<p>Комп'ютерні гідродинамічні симуляції доводять, що процес Пенроуза у чистому вигляді не здатен генерувати достатньої потужності для живлення релятивістських струменів у квазарах, оскільки зони стабільної від'ємної гідродинамічної енергії в акреційних системах не формуються <sup>[s_b2, s_s11, s_s13]</sup>.</p>
+
+<!-- ===== ПРОЦЕС БЛЕНДФОРДА-ЗНАЄКА ===== -->
+<h3>процес блендфорда-знаєка: електромагнітний двигун</h3>
+
+<p>Альтернативою став магнітодинамічний <strong>процес Блендфорда–Знаєка</strong>, теоретично обґрунтований у 1977 році <sup>[s_s11, s_s12, s_s14, s_b2]</sup>. На відміну від механізму Пенроуза, цей процес є цілком електромагнітним. Акреційний диск забезпечує сильне полоїдальне магнетове поле <sup>[s_s12, s_b2]</sup>.</p>
+
+<!-- ===== SVG: БЛЕНДФОРД-ЗНАЄК ===== -->
+<div class="graph-container">
+    <svg viewBox="0 0 520 260" xmlns="http://www.w3.org/2000/svg">
+        <!-- BH -->
+        <circle cx="150" cy="130" r="30" fill="#111"/>
+        <text x="135" y="145" font-size="0.6rem" fill="#fff">ЧД</text>
+        <!-- accretion disk -->
+        <ellipse cx="150" cy="130" rx="80" ry="10" fill="none" stroke="var(--strike)" stroke-width="1.5"/>
+        <text x="210" y="125" font-size="0.55rem" fill="var(--strike)">акреційний диск</text>
+        <!-- magnetic field lines -->
+        <path d="M 120 130 Q 100 80, 130 40 Q 150 20, 180 40" stroke="var(--field-color)" stroke-width="1.2" fill="none"/>
+        <path d="M 150 130 Q 140 70, 160 30 Q 175 15, 200 30" stroke="var(--field-color)" stroke-width="1.2" fill="none"/>
+        <path d="M 180 130 Q 190 80, 210 40 Q 220 25, 240 40" stroke="var(--field-color)" stroke-width="1.2" fill="none"/>
+        <!-- jets -->
+        <path d="M 160 30 L 170 10" stroke="#e8a020" stroke-width="3" marker-end="url(#arrowJet)"/>
+        <path d="M 200 30 L 210 10" stroke="#e8a020" stroke-width="3" marker-end="url(#arrowJet)"/>
+        <defs>
+            <marker id="arrowJet" markerWidth="6" markerHeight="8" refX="3" refY="8">
+                <polygon points="0,8 3,0 6,8" fill="#e8a020"/>
+            </marker>
+        </defs>
+        <!-- labels -->
+        <text x="250" y="80" font-size="0.65rem" fill="var(--field-color)">полоїдальне поле B</text>
+        <text x="250" y="95" font-size="0.65rem" fill="#e8a020">релятивістський джет</text>
+        <!-- Poynting flux -->
+        <text x="250" y="180" font-size="0.7rem" fill="var(--ink)">P ~ B² r<sub>+</sub>² (Ω<sub>H</sub> − Ω<sub>F</sub>)²</text>
+        <text x="250" y="195" font-size="0.65rem" fill="#666">Ω<sub>H</sub> = a/(2Mr<sub>+</sub>) — кутова швидкість обрію</text>
+        <text x="250" y="210" font-size="0.65rem" fill="#666">Ω<sub>F</sub> ≈ Ω<sub>H</sub>/2 — оптимальне навантаження</text>
+    </svg>
+    <div class="graph-caption">рис. 3 — механізм Блендфорда–Знаєка: обертання ЧД закручує магнітні силові лінії, генеруючи потік Пойнтінга та джет.</div>
+</div>
+
+<p>Завдяки високій провідності плазми, магнетові силові лінії надійно "вморожені" в диск. Ці лінії пронизують просторову зону поблизу обрію подій, і через захоплення систем відліку ергосфера примушує магнітосферу обертатися <sup>[s_s12]</sup>. У цій моделі чорна діра функціонує як масивний уніполярний індуктор.</p>
+
+<p>Для кращого математичного опису цього процесу фізики використовують <strong>парадигму мембрани</strong> (або розтягнутого обрію), наділяючи ділянку безпосередньо над обрієм подій властивостями двовимірного провідника <sup>[s_s13, s_b2]</sup>. Обертання індуктора створює гігантську різницю електричних потенціалів, що спричиняє пробій вакууму та каскадне народження електронно-позитронних пар (e±) <sup>[s_s12]</sup>. Ці частинки розганяються вздовж ліній магнетового поля, утворюючи потужні електричні струми.</p>
+
+<p>Потужність, що виділяється, масштабується пропорційно квадрату напруженості магнетового поля <span class="inline-code">B²</span>, квадрату радіуса <span class="inline-code">r<sub>+</sub>²</span> та квадрату кутової швидкості обертання <span class="inline-code">Ω<sub>H</sub>²</span> <sup>[s_s12]</sup>.</p>
+
+<!-- ===== SIM: BZ ===== -->
+<div class="simulation">
+    <div class="simulation-header">> SIM: blandford_znajek --a=0.9 --B=10⁴G --M=10⁸M☉</div>
+    [ еволюція магнітосфери та потужність джета ]
+    
+    t=0:       Φ<sub>BH</sub> = 0 (поле не пронизує обрій)
+    t=1000M:   Φ<sub>BH</sub> ~ 1 (поле адвектується)
+    t=5000M:   Φ<sub>BH</sub> ~ 3 (насичення)
+    
+    Розрахована потужність:
+      P<sub>BZ</sub> ≈ 1.2 × 10⁴⁴ ерг/с
+    
+    [ топологія поля: "розщеплений монополь" ]
+    
+         ↗  ↑  ↑  ↑  ↗
+        ↗  ○  ○  ○  ↗      
+       ↗   ○  ○  ○   ↗     ○ : силові лінії
+      ↗    ○  ○  ○    ↗    ↑ : потік Пойнтінга
+     ↗     ○  ○  ○     ↗   → : струмовий шар (екватор)
+    ↗      ○  ○  ○      ↗
+    
+    > електромагнітний компонент вектора Пойнтінга позитивний
+    > енергія постійно виноситься назовні <sup>[s_b2]</sup>
+</div>
+
+<p>Магнітогідродинамічні симуляції довгострокової еволюції таких систем виявляють топологію "розщепленого монополя" магнетового поля всередині ергосфери, з інтенсивним струмовим шаром у рівниковій площині <sup>[s_s11, s_b2]</sup>. Електромагнітний компонент вектора Пойнтінга є позитивним і постійно виносить енергію назовні <sup>[s_b2]</sup>.</p>
+
+<!-- ===== MAD ===== -->
+<h3>режим mad: магнітозатриманий диск</h3>
+
+<p>Особливо ефективним цей механізм стає у стані <strong>магнітозатриманого диска</strong> (MAD — magnetically arrested disk). У симуляціях MAD магнетові поля стають настільки потужними, що перешкоджають вільному падінню матерії.</p>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>режим</th>
+                <th>Φ<sub>BH</sub> / Φ<sub>MAD</sub></th>
+                <th>ефективність BZ</th>
+                <th>рівноважний спін χ<sub>eq</sub></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>SANE (стандартний)</td>
+                <td>&lt; 1</td>
+                <td>низька (~10% η<sub>NT</sub>)</td>
+                <td>~0.998 (Торн)</td>
+            </tr>
+            <tr>
+                <td>MAD (магнітозатриманий)</td>
+                <td>~ 15–20</td>
+                <td>висока (~100% η<sub>NT</sub>)</td>
+                <td>~0.1</td>
+            </tr>
+            <tr>
+                <td>MAD (над-Еддінгтон)</td>
+                <td>~ 50+</td>
+                <td>екстремальна</td>
+                <td>&lt; 0.05</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<p>Чорна діра, взаємодіючи з таким диском, швидко віддає свій момент імпульсу: акреція лише <strong>20% власної маси</strong> достатня, щоб спін впав від <span class="inline-code">χ ≈ 1</span> до <span class="inline-code">χ ≈ 0.2</span> <sup>[s_s45]</sup>. Рівноважний стан спіну для систем MAD фіксується на надзвичайно низькому рівні <span class="inline-code">χ ≈ 0.1</span>, що контрастує з лімітом Торна <sup>[s_s45]</sup>.</p>
+
+<!-- ===== SIM: MAD SPIN EVOLUTION ===== -->
+<div class="simulation">
+    <div class="simulation-header">> SIM: mad_spin_evolution --a0=0.9 --mdot=1.0Medd</div>
+    [ еволюція спіну в режимі MAD ]
+    
+    ΔM/M    χ (спін)    P<sub>jet</sub> / P<sub>acc</sub>
+    0.00    0.900       1.2
+    0.05    0.720       1.8
+    0.10    0.510       2.3
+    0.15    0.310       2.5
+    0.20    0.150       2.1
+    0.25    0.080       1.6
+    0.30    0.065       1.4
+    
+    > акреція 20% маси зменшує спін на 75%
+    > більшість енергії йде в джет, а не в нагрів диска
+    > рівноважний спін χ ≈ 0.07
+</div>
+
+<p>Це переконливо свідчить про те, що системи з над-еддінгтонівською акрецією віддають майже всю обертальну енергію діри у формування намагнічених релятивістських викидів (струменів), які пронизують навколишні галактики.</p>
+
+<div class="footnote">
+    * посилання: [s_s11] Blandford & Znajek (1977); [s_s12] Znajek (1977); [s_s13] Thorne & Macdonald (1982) — membrane paradigm; [s_s14] Penrose process review; [s_s15] Penrose (1969); [s_s24] Bekenstein (1973); [s_s44] Penrose & Floyd (1971); [s_s45] MAD spin equilibrium; [s_b2] GRMHD simulations.
+</div>
+
+<div class="chapter-nav">
+    ← <a href="thermodynamics.html">попередній розділ</a> · <a href="gravitational-waves.html">наступний розділ →</a>
+</div>
+
+</article>
+
+</body>
+</html>

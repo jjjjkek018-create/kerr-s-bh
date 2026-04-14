@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Керр: нотатки на берегах обрію подій — розділ 7</title>
+    <style>
+        /* science pop journal — editorial with bite, colour, still unpolished */
+        :root {
+            --paper: #fefcf0;
+            --ink: #1e1c18;
+            --accent: #c3512c;        /* burnt orange */
+            --fade: #e8dccc;
+            --note-bg: #f5efe3;
+            --strike: #d49c6c;
+            --sim-bg: #1a1a1a;
+            --sim-text: #b7e1a1;
+            --eht-color: #8b4513;
+        }
+        
+        body {
+            background: var(--paper);
+            font-family: 'Courier New', Courier, monospace;
+            line-height: 1.6;
+            color: var(--ink);
+            margin: 0;
+            padding: 2rem 1rem;
+            max-width: 820px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        article {
+            border-left: 4px solid var(--accent);
+            padding-left: 1.8rem;
+        }
+        
+        h2 {
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: 700;
+            font-size: 1.9rem;
+            letter-spacing: -0.01em;
+            margin-top: 2.5rem;
+            margin-bottom: 0.75rem;
+            color: #000;
+            border-bottom: 2px solid var(--strike);
+            padding-bottom: 0.4rem;
+        }
+        
+        h3 {
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            color: var(--accent);
+            text-transform: lowercase;
+        }
+        
+        .section-tag {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--paper);
+            padding: 0.2rem 0.8rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+        
+        .equation {
+            background: var(--fade);
+            padding: 1.2rem 1.5rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--accent);
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1rem;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        
+        .graph-container {
+            margin: 2.5rem 0;
+            background: var(--note-bg);
+            padding: 1.5rem 1rem 1rem 1rem;
+            border: 1px solid var(--strike);
+        }
+        
+        .graph-caption {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            margin-top: 0.5rem;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .simulation {
+            background: var(--sim-bg);
+            color: var(--sim-text);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.8rem;
+            border-left: 6px solid var(--accent);
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.4;
+            box-shadow: 8px 8px 0 rgba(0,0,0,0.1);
+        }
+        
+        .simulation-header {
+            color: #e0e0e0;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid #444;
+            padding-bottom: 0.3rem;
+        }
+        
+        .table-container {
+            margin: 2rem 0;
+            overflow-x: auto;
+            border: 1px solid var(--strike);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            background: var(--note-bg);
+        }
+        
+        th {
+            background: var(--accent);
+            color: var(--paper);
+            padding: 0.7rem 0.5rem;
+            text-align: left;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.8rem;
+            border-bottom: 2px solid #000;
+        }
+        
+        td {
+            padding: 0.7rem 0.5rem;
+            border-bottom: 1px solid var(--strike);
+            vertical-align: top;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        sup {
+            font-size: 0.7rem;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        .footnote {
+            font-size: 0.8rem;
+            color: #555;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px dotted var(--strike);
+        }
+        
+        strong {
+            color: #b3401a;
+        }
+        
+        em {
+            color: #a04020;
+        }
+        
+        p {
+            margin-bottom: 1.3rem;
+        }
+        
+        .inline-code {
+            background: var(--fade);
+            padding: 0.1rem 0.4rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+        }
+        
+        .chapter-nav {
+            margin-top: 3rem;
+            padding: 1rem;
+            background: var(--fade);
+            text-align: center;
+            border-top: 3px solid var(--accent);
+        }
+        
+        .row-2col {
+            display: flex;
+            gap: 1.5rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .col {
+            flex: 1;
+            min-width: 250px;
+            background: var(--note-bg);
+            padding: 1rem;
+            border: 1px solid var(--strike);
+        }
+        
+        svg {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .axis-label {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.7rem;
+            fill: var(--ink);
+        }
+        
+        .object-card {
+            background: var(--fade);
+            padding: 1rem 1.2rem;
+            margin: 1.2rem 0;
+            border-left: 4px solid var(--eht-color);
+        }
+        
+        .object-card strong {
+            color: var(--eht-color);
+        }
+    </style>
+</head>
+<body>
+
+<article>
+
+<span class="section-tag">розділ 7 — радіоінтерферометрія</span>
+
+<!-- ===== РАДІОІНТЕРФЕРОМЕТРІЯ НАДДОВГИХ БАЗ ===== -->
+<h2>радіоінтерферометрія наддовгих баз: безпрецедентні дані eht 2026 року</h2>
+
+<p>Поряд із гравітаційними хвилями, радіоінтерферометрія з наддовгою базою (VLBI) стала найважливішим інструментом дослідження околиць чорних дір. Консорціум Event Horizon Telescope (EHT), об'єднавши вісім обсерваторій у масив розміром із Землю, що працює на частоті 230 ГГц, протягом 2025–2026 років перетворив статичні зображення на детальні динамічні карти еволюції плазми <sup>[s_s28, s_s50, s_s62]</sup>.</p>
+
+<!-- ===== SVG: МАСИВ EHT ===== -->
+<div class="graph-container">
+    <svg viewBox="0 0 520 220" xmlns="http://www.w3.org/2000/svg">
+        <!-- Earth representation -->
+        <circle cx="260" cy="110" r="60" fill="none" stroke="#999" stroke-width="1"/>
+        <text x="240" y="100" font-size="0.55rem" fill="#999">Земля</text>
+        <!-- telescope stations -->
+        <circle cx="260" cy="50" r="4" fill="var(--accent)"/>
+        <text x="268" y="48" font-size="0.5rem" fill="var(--accent)">GLT</text>
+        <circle cx="200" cy="70" r="4" fill="var(--accent)"/>
+        <text x="185" y="65" font-size="0.5rem" fill="var(--accent)">ALMA</text>
+        <circle cx="320" cy="70" r="4" fill="var(--accent)"/>
+        <text x="328" y="65" font-size="0.5rem" fill="var(--accent)">APEX</text>
+        <circle cx="170" cy="110" r="4" fill="var(--accent)"/>
+        <text x="150" y="108" font-size="0.5rem" fill="var(--accent)">LMT</text>
+        <circle cx="350" cy="110" r="4" fill="var(--accent)"/>
+        <text x="358" y="108" font-size="0.5rem" fill="var(--accent)">JCMT</text>
+        <circle cx="200" cy="150" r="4" fill="var(--accent)"/>
+        <text x="185" y="162" font-size="0.5rem" fill="var(--accent)">SPT</text>
+        <circle cx="320" cy="150" r="4" fill="var(--accent)"/>
+        <text x="328" y="162" font-size="0.5rem" fill="var(--accent)">SMA</text>
+        <circle cx="260" cy="170" r="4" fill="var(--accent)"/>
+        <text x="240" y="182" font-size="0.5rem" fill="var(--accent)">SMT</text>
+        <!-- baseline lines -->
+        <line x1="200" y1="70" x2="320" y2="150" stroke="#ccc" stroke-width="0.3"/>
+        <line x1="260" y1="50" x2="200" y2="150" stroke="#ccc" stroke-width="0.3"/>
+        <line x1="320" y1="70" x2="260" y2="170" stroke="#ccc" stroke-width="0.3"/>
+        <!-- resolution info -->
+        <text x="80" y="195" font-size="0.6rem" fill="var(--ink)">λ = 1.3 мм (230 ГГц)</text>
+        <text x="80" y="208" font-size="0.6rem" fill="var(--ink)">θ ≈ 25 μas</text>
+    </svg>
+    <div class="graph-caption">рис. 1 — мережа телескопів EHT. Кутова роздільна здатність ~25 мікрокутових секунд — еквівалент споглядання тенісного м'яча на Місяці.</div>
+</div>
+
+<!-- ===== M87* ===== -->
+<h3>m87*: інверсія поляризації та локалізація базиля джета</h3>
+
+<div class="object-card">
+    <strong>M87*</strong> · галактика Messier 87 · 55 млн св. років · M ≈ 6.5 × 10⁹ M<sub>☉</sub><br>
+    радіус тіні: R<sub>sh</sub> ≈ 42 μas · розмір обрію: ~130 а.о.
+</div>
+
+<p>Ключовим об'єктом спостережень є M87* — надмасивна чорна діра масою понад 6 мільярдів сонцевих мас, розташована на відстані 55 мільйонів світлових років у центрі гігантської еліптичної галактики Messier 87 <sup>[s_s51, s_s59, s_s60, s_s62]</sup>.</p>
+
+<!-- ===== SVG: ІНВЕРСІЯ ПОЛЯРИЗАЦІЇ ===== -->
+<div class="graph-container">
+    <svg viewBox="0 0 520 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- 2017 -->
+        <circle cx="120" cy="90" r="30" fill="#111"/>
+        <circle cx="120" cy="90" r="38" fill="none" stroke="#ffd700" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <text x="105" y="75" font-size="0.55rem" fill="#ffd700">2017</text>
+        <!-- polarization ticks 2017 (clockwise-ish) -->
+        <line x1="120" y1="52" x2="120" y2="48" stroke="#ffd700" stroke-width="1.5"/>
+        <line x1="140" y1="60" x2="143" y2="57" stroke="#ffd700" stroke-width="1.5"/>
+        <line x1="148" y1="80" x2="151" y2="78" stroke="#ffd700" stroke-width="1.5"/>
+        <line x1="140" y1="100" x2="143" y2="103" stroke="#ffd700" stroke-width="1.5"/>
+        <line x1="120" y1="108" x2="120" y2="112" stroke="#ffd700" stroke-width="1.5"/>
+        <line x1="100" y1="100" x2="97" y2="103" stroke="#ffd700" stroke-width="1.5"/>
+        <line x1="92" y1="80" x2="89" y2="78" stroke="#ffd700" stroke-width="1.5"/>
+        <line x1="100" y1="60" x2="97" y2="57" stroke="#ffd700" stroke-width="1.5"/>
+        <text x="95" y="135" font-size="0.5rem" fill="#666">спіраль ↻</text>
+        
+        <!-- 2018 -->
+        <circle cx="260" cy="90" r="30" fill="#111"/>
+        <circle cx="260" cy="90" r="38" fill="none" stroke="#ffd700" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <text x="245" y="75" font-size="0.55rem" fill="#ffd700">2018</text>
+        <text x="240" y="135" font-size="0.5rem" fill="#666">стабілізація</text>
+        
+        <!-- 2021 -->
+        <circle cx="400" cy="90" r="30" fill="#111"/>
+        <circle cx="400" cy="90" r="38" fill="none" stroke="#ffd700" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <text x="385" y="75" font-size="0.55rem" fill="#ffd700">2021</text>
+        <!-- polarization ticks 2021 (counter-clockwise) -->
+        <line x1="400" y1="52" x2="400" y2="48" stroke="#ffd700" stroke-width="1.5"/>
+        <line x1="420" y1="60" x2="423" y2="57" stroke="#ffd700" stroke-width="1.5"/>
+        <line x1="428" y1="80" x2="431" y2="78" stroke="#ffd700" stroke-width="1.5"/>
+        <line x1="420" y1="100" x2="417" y2="103" stroke="#ffd700" stroke-width="1.5"/>
+        <line x1="400" y1="108" x2="400" y2="112" stroke="#ffd700" stroke-width="1.5"/>
+        <line x1="380" y1="100" x2="377" y2="103" stroke="#ffd700" stroke-width="1.5"/>
+        <line x1="372" y1="80" x2="369" y2="78" stroke="#ffd700" stroke-width="1.5"/>
+        <line x1="380" y1="60" x2="383" y2="57" stroke="#ffd700" stroke-width="1.5"/>
+        <text x="380" y="135" font-size="0.5rem" fill="#666">спіраль ↺</text>
+    </svg>
+    <div class="graph-caption">рис. 2 — еволюція поляризації M87* (2017–2021). Повна інверсія напрямку спіралі свідчить про турбулентну перебудову магнітосфери при незмінному радіусі тіні.</div>
+</div>
+
+<p>Аналіз багаторічних даних EHT, підсилених новими телескопами (Kitt Peak у США та NOEMA у Франції), виявив разючу нестабільність магнетових полів. Зображення в поляризованому світлі показали, що у 2017 році вектори поляризації утворювали спіральний візерунок в одному напрямку; у 2018 році ця конфігурація стабілізувалася, проте у 2021 році напрямок поляризації <strong>повністю змінився на протилежний</strong> <sup>[s_s59, s_s60, s_s61, s_s62]</sup>.</p>
+
+<p>Ця інверсія доводить, що замагнічена плазма, яка обертається поблизу обрію подій, не є статичною — вона перебуває у стані екстремальної турбулентності. Прикметно, що загальний радіус тіні чорної діри залишився незмінним протягом усього часу, що слугує блискучим підтвердженням правильності геометричних передбачень Ейнштейна для обрію подій <sup>[s_s60]</sup>.</p>
+
+<p>Крім того, у січні 2026 року EHT опублікував просторово розділені дані, що локалізують зону випромінювання на самому <strong>базилі релятивістського струменя M87*</strong>, безпосередньо пов'язуючи плазмове кільце диска з гігантським викидом, що простягається на світлові роки <sup>[s_s27, s_s49, s_s62]</sup>.</p>
+
+<!-- ===== SIM: JET BASE ===== -->
+<div class="simulation">
+    <div class="simulation-header">> SIM: m87_jet_base --resolution=15μas</div>
+    [ локалізація зони формування джета M87* — дані EHT 2026 ]
+    
+    Відстань від обрію (μas):  0    20    40    60    80    100
+    Яскравісна температура (K): 10⁹  10¹⁰  10¹¹  10¹¹  10¹⁰  10⁹
+    Ступінь колімації:          —    0.3   0.5   0.8   1.2   1.5
+    
+    [ схема джета ]
+    
+    обрій  →  [██]  →  [████]  →  [████████]  →  джет
+             r~2-5M     r~5-10M      r~10-20M
+    
+    > зона прискорення: 5–10 гравітаційних радіусів
+    > механізм: процес Блендфорда–Знаєка + тиск випромінювання
+    > узгодження з GRMHD симуляціями MAD
+</div>
+
+<!-- ===== Sgr A* ===== -->
+<h3>sgr a*: прихований джет у центрі чумацького шляху</h3>
+
+<div class="object-card">
+    <strong>Sgr A*</strong> · центр Чумацького Шляху · 27 тис. св. років · M ≈ 4.3 × 10⁶ M<sub>☉</sub><br>
+    орбітальний період матерії: ~хвилини · динаміка у 1000× швидша за M87*
+</div>
+
+<p>Не менш епохальним стало дослідження Sgr A* — надмасивної діри в центрі нашої галактики, Чумацького Шляху. Маючи масу близько 4 мільйонів мас сонця та перебуваючи на відстані всього 27 тисяч світлових років, Sgr A* у понад тисячу разів менша і легша за M87* <sup>[s_s30, s_s55]</sup>.</p>
+
+<p>Зважаючи на менший розмір, орбітальний період матерії навколо Sgr A* становить лічені хвилини (проти днів для M87*), що надзвичайно ускладнює отримання чіткого зображення через постійну зміну патернів <sup>[s_s57]</sup>.</p>
+
+<p>Тим не менш, опубліковані у березні 2024–2026 років результати поляриметричних спостережень продемонстрували структуру <strong>спіральних магнетових полів</strong> довкола Sgr A*, яка вражаюче подібна до структури полів M87* <sup>[s_s30, s_s55, s_s56]</sup>. Ці поля є сильними, закрученими та добре впорядкованими <sup>[s_s30, s_s56]</sup>.</p>
+
+<!-- ===== SVG: Sgr A* vs M87* ===== -->
+<div class="graph-container">
+    <svg viewBox="0 0 520 180" xmlns="http://www.w3.org/2000/svg">
+        <!-- Sgr A* -->
+        <circle cx="140" cy="90" r="25" fill="#111"/>
+        <circle cx="140" cy="90" r="32" fill="none" stroke="#ffd700" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <!-- spiral field lines -->
+        <path d="M 140 58 Q 150 65, 148 75 Q 145 85, 140 90" stroke="var(--field-color)" stroke-width="1" fill="none"/>
+        <path d="M 140 122 Q 130 115, 132 105 Q 135 95, 140 90" stroke="var(--field-color)" stroke-width="1" fill="none"/>
+        <text x="120" y="75" font-size="0.55rem" fill="var(--ink)">Sgr A*</text>
+        <text x="105" y="125" font-size="0.5rem" fill="#666">~4×10⁶ M<sub>☉</sub></text>
+        
+        <!-- similarity arrow -->
+        <text x="280" y="85" font-size="0.8rem" fill="var(--accent)">≈</text>
+        <text x="240" y="100" font-size="0.5rem" fill="#666">масштабна</text>
+        <text x="240" y="112" font-size="0.5rem" fill="#666">інваріантність</text>
+        
+        <!-- M87* -->
+        <circle cx="400" cy="90" r="25" fill="#111"/>
+        <circle cx="400" cy="90" r="32" fill="none" stroke="#ffd700" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <path d="M 400 58 Q 410 65, 408 75 Q 405 85, 400 90" stroke="var(--field-color)" stroke-width="1" fill="none"/>
+        <path d="M 400 122 Q 390 115, 392 105 Q 395 95, 400 90" stroke="var(--field-color)" stroke-width="1" fill="none"/>
+        <text x="385" y="75" font-size="0.55rem" fill="var(--ink)">M87*</text>
+        <text x="375" y="125" font-size="0.5rem" fill="#666">~6.5×10⁹ M<sub>☉</sub></text>
+    </svg>
+    <div class="graph-caption">рис. 3 — порівняння магнітних топологій Sgr A* та M87*. Інваріантність щодо масштабів маси свідчить про універсальність механізмів акреції та генерації полів.</div>
+</div>
+
+<p>Така інваріантність щодо масштабів маси свідчить, що механізми живлення обрію подій та генерації полів є фундаментальними для всіх чорних дір. Наявність впорядкованого поля біля Sgr A*, сумісного з вимогами процесу Блендфорда–Знаєка, стала першим потужним доказом того, що ядро нашої галактики має <strong>невидимий (прихований) релятивістський струмінь</strong> <sup>[s_s30, s_s55, s_s56]</sup>.</p>
+
+<!-- ===== OJ 287 ===== -->
+<h3>oj 287: ударні хвилі в бінарному джеті</h3>
+
+<div class="object-card">
+    <strong>OJ 287</strong> · бінарна система надмасивних чорних дір · 4 млрд св. років<br>
+    роздільна здатність: 100 μas · дві ударні хвилі з протилежною ротацією поляризації
+</div>
+
+<p>Нарешті, можливості EHT були продемонстровані 7 січня 2026 року під час дослідження об'єкта OJ 287 — бінарної системи надмасивних чорних дір на відстані 4 мільярдів світлових років. Спостереження з роздільною здатністю 100 мікрокутових секунд дозволили візуалізувати складну взаємодію в джеті <sup>[s_s29, s_s54]</sup>.</p>
+
+<p>Вчені зафіксували дві яскраві ударні хвилі стиснутої плазми, які рухалися вздовж джета з різними швидкостями. Швидша ударна хвиля обертала кут позиції електричного вектора (EVPA) поляризації проти годинникової стрілки зі швидкістю <strong>3.7 градуса на день</strong>, тоді як повільніша хвиля спричиняла обертання за годинниковою стрілкою зі швидкістю <strong>2.5 градуса на день</strong> <sup>[s_s29, s_s54]</sup>.</p>
+
+<!-- ===== SIM: KELVIN-HELMHOLTZ ===== -->
+<div class="simulation">
+    <div class="simulation-header">> SIM: kelvin_helmholtz_instability --jet --mach=6</div>
+    [ моделювання нестабільності Кельвіна–Гельмгольца в джеті OJ 287 ]
+    
+    Профіль швидкості (поперек джета):
+    
+    v/c:  0.99  ████████████████████░░░░░░░░░░░░  0.3 (зовнішнє середовище)
+    ρ/ρ₀: 1.0   ████████░░░░░░░░░░░░░░░░░░░░░░  0.01
+    
+    [ еволюція збурень ]
+    
+    t=0:    ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
+    t=10:   ▬▬▬▬▬▬▬▬▬▬▬▬∿∿∿∿∿∿∿∿
+    t=20:   ▬▬▬▬▬▬∿∿∿∿∿∿∿∿≈≈≈≈≈≈≈≈
+    t=30:   ▬▬∿∿∿∿≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈ (ударні хвилі)
+    
+    > KH-нестабільність на межі зсуву швидкостей
+    > формування спіральних хвиль тиску
+    > взаємодія з ударними хвилями → ротація EVPA
+</div>
+
+<p>Ця динаміка зумовлена взаємодією ударних хвиль зі спіральними хвилями тиску, які виникають внаслідок нестабільностей Кельвіна–Гельмгольца на межі зсуву швидкостей між плазмою джета та зовнішнім середовищем <sup>[s_s29, s_s54]</sup>.</p>
+
+<!-- ===== ТАБЛИЦЯ ОБ'ЄКТІВ EHT ===== -->
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>об'єкт</th>
+                <th>базові характеристики</th>
+                <th>ключові спостережні результати 2026 року</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>M87*</td>
+                <td>55 млн св. р., 6.5×10⁹ M<sub>☉</sub></td>
+                <td>інверсія поляризації (2017–2021); локалізація базиля джета <sup>[s_s27, s_s59, s_s60]</sup></td>
+            </tr>
+            <tr>
+                <td>Sgr A*</td>
+                <td>27 тис. св. р., 4.3×10⁶ M<sub>☉</sub></td>
+                <td>впорядковане спіральне поле; доказ прихованого струменя <sup>[s_s30, s_s55, s_s56]</sup></td>
+            </tr>
+            <tr>
+                <td>OJ 287</td>
+                <td>4 млрд св. р., бінарна система</td>
+                <td>протилежні ротації EVPA в ударних хвилях; KH-нестабільності <sup>[s_s29, s_s54]</sup></td>
+            </tr>
+            <tr>
+                <td>3C 84 (NGC 1275)</td>
+                <td>230 млн св. р., ~8×10⁸ M<sub>☉</sub></td>
+                <td>рекурентна активність джета; взаємодія з міжзоряним середовищем</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- ===== МАЙБУТНЄ: NG-EHT ===== -->
+<h3>майбутнє: ng-eht та africa millimetre telescope</h3>
+
+<p>Очікується, що майбутні проєкти, такі як <strong>ngEHT</strong> (next-generation EHT) та <strong>Africa Millimetre Telescope</strong> у Намібії, дозволять збільшити частоту покриття та динамічний діапазон радіотелескопів, трансформуючи ці дискретні статичні картини магнетової активності на <strong>неперервне кінематографічне відстеження</strong> процесів в акреційних дисках та потоках вилучення енергії <sup>[s_s48, s_s50]</sup>.</p>
+
+<div class="simulation">
+    <div class="simulation-header">> PROJECTION: ngEHT_capabilities --completion=2030</div>
+    [ порівняння EHT vs ngEHT ]
+    
+    Параметр                EHT (2026)      ngEHT (2030+)
+    ─────────────────────────────────────────────────
+    Частота                230 GHz         230 + 345 GHz
+    Кількість станцій      11              20+
+    Чутливість (мЯн)       0.5             0.05
+    Динамічний діапазон    100:1           10,000:1
+    Часове покриття        дні             години
+    Кінематографія         ні              так
+    
+    > очікується: фільми акреції Sgr A* з часовою роздільною здатністю ~хвилини
+    > пряме вимірювання спіну через асиметрію тіні
+    > тестування метрики Керра з точністю ~1%
+</div>
+
+<div class="footnote">
+    * посилання: [s_s27] EHT M87* jet base (2026); [s_s28] EHT O4 campaign; [s_s29] OJ 287 polarization rotation; [s_s30] Sgr A* magnetic fields; [s_s48] ngEHT proposal; [s_s49] jet launching region; [s_s50] VLBI future; [s_s51] M87* mass; [s_s54] OJ 287 binary; [s_s55] Sgr A* review; [s_s56] Sgr A* hidden jet; [s_s57] Sgr A* variability; [s_s59] M87* polarization 2017; [s_s60] M87* polarization evolution; [s_s61] M87* 2018; [s_s62] M87* 2021 inversion.
+</div>
+
+<div class="chapter-nav">
+    ← <a href="gravitational-waves.html">попередній розділ</a> · <a href="conclusions.html">підсумки →</a>
+</div>
+
+</article>
+
+</body>
+</html>

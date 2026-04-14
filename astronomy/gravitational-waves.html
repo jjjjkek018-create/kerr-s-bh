@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Керр: нотатки на берегах обрію подій — розділ 6</title>
+    <style>
+        /* science pop journal — editorial with bite, colour, still unpolished */
+        :root {
+            --paper: #fefcf0;
+            --ink: #1e1c18;
+            --accent: #c3512c;        /* burnt orange */
+            --fade: #e8dccc;
+            --note-bg: #f5efe3;
+            --strike: #d49c6c;
+            --sim-bg: #1a1a1a;
+            --sim-text: #b7e1a1;
+            --gw-color: #6b4c8a;
+        }
+        
+        body {
+            background: var(--paper);
+            font-family: 'Courier New', Courier, monospace;
+            line-height: 1.6;
+            color: var(--ink);
+            margin: 0;
+            padding: 2rem 1rem;
+            max-width: 820px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        article {
+            border-left: 4px solid var(--accent);
+            padding-left: 1.8rem;
+        }
+        
+        h2 {
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: 700;
+            font-size: 1.9rem;
+            letter-spacing: -0.01em;
+            margin-top: 2.5rem;
+            margin-bottom: 0.75rem;
+            color: #000;
+            border-bottom: 2px solid var(--strike);
+            padding-bottom: 0.4rem;
+        }
+        
+        h3 {
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            color: var(--accent);
+            text-transform: lowercase;
+        }
+        
+        .section-tag {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--paper);
+            padding: 0.2rem 0.8rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+        
+        .equation {
+            background: var(--fade);
+            padding: 1.2rem 1.5rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--accent);
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1rem;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        
+        .graph-container {
+            margin: 2.5rem 0;
+            background: var(--note-bg);
+            padding: 1.5rem 1rem 1rem 1rem;
+            border: 1px solid var(--strike);
+        }
+        
+        .graph-caption {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            margin-top: 0.5rem;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .simulation {
+            background: var(--sim-bg);
+            color: var(--sim-text);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.8rem;
+            border-left: 6px solid var(--accent);
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.4;
+            box-shadow: 8px 8px 0 rgba(0,0,0,0.1);
+        }
+        
+        .simulation-header {
+            color: #e0e0e0;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid #444;
+            padding-bottom: 0.3rem;
+        }
+        
+        .table-container {
+            margin: 2rem 0;
+            overflow-x: auto;
+            border: 1px solid var(--strike);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            background: var(--note-bg);
+        }
+        
+        th {
+            background: var(--accent);
+            color: var(--paper);
+            padding: 0.7rem 0.5rem;
+            text-align: left;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.8rem;
+            border-bottom: 2px solid #000;
+        }
+        
+        td {
+            padding: 0.7rem 0.5rem;
+            border-bottom: 1px solid var(--strike);
+            vertical-align: top;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        sup {
+            font-size: 0.7rem;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        .footnote {
+            font-size: 0.8rem;
+            color: #555;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px dotted var(--strike);
+        }
+        
+        strong {
+            color: #b3401a;
+        }
+        
+        em {
+            color: #a04020;
+        }
+        
+        p {
+            margin-bottom: 1.3rem;
+        }
+        
+        .inline-code {
+            background: var(--fade);
+            padding: 0.1rem 0.4rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+        }
+        
+        .chapter-nav {
+            margin-top: 3rem;
+            padding: 1rem;
+            background: var(--fade);
+            text-align: center;
+            border-top: 3px solid var(--accent);
+        }
+        
+        .row-2col {
+            display: flex;
+            gap: 1.5rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .col {
+            flex: 1;
+            min-width: 250px;
+            background: var(--note-bg);
+            padding: 1rem;
+            border: 1px solid var(--strike);
+        }
+        
+        svg {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .axis-label {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.7rem;
+            fill: var(--ink);
+        }
+        
+        .event-card {
+            background: var(--fade);
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            border-left: 4px solid var(--gw-color);
+        }
+        
+        .event-card strong {
+            color: var(--gw-color);
+        }
+    </style>
+</head>
+<body>
+
+<article>
+
+<span class="section-tag">розділ 6 — гравітаційні хвилі</span>
+
+<!-- ===== ГРАВІТАЦІЙНО-ХВИЛЬОВА АСТРОФІЗИКА ===== -->
+<h2>гравітаційно-хвильова астрофізика: спостереження ligo-virgo-kagra</h2>
+
+<p>Сучасне розуміння об'єктів з екстремальною гравітацією перейшло від чистої теоретичної математики до прямої емпіричної перевірки. 18 листопада 2025 року колаборація лазерних інтерферометрів LIGO (США), Virgo (Італія) та KAGRA (Японія) офіційно завершила свій четвертий спостережний цикл (O4), який ознаменував епоху високоточних вимірювань <sup>[s_s18]</sup>.</p>
+
+<!-- ===== SVG: LIGO СИГНАЛ ===== -->
+<div class="graph-container">
+    <svg viewBox="0 0 520 220" xmlns="http://www.w3.org/2000/svg">
+        <!-- axes -->
+        <line x1="50" y1="180" x2="490" y2="180" stroke="var(--ink)" stroke-width="1.5"/>
+        <line x1="50" y1="40" x2="50" y2="180" stroke="var(--ink)" stroke-width="1.5"/>
+        <!-- axis labels -->
+        <text x="270" y="205" text-anchor="middle" class="axis-label" fill="var(--ink)">час (с)</text>
+        <text x="25" y="110" text-anchor="middle" class="axis-label" fill="var(--ink)" transform="rotate(-90, 25, 110)">h(t) / 10⁻²¹</text>
+        <!-- zero line -->
+        <line x1="50" y1="110" x2="490" y2="110" stroke="#999" stroke-width="0.5" stroke-dasharray="4,4"/>
+        <!-- inspiral-merger-ringdown waveform -->
+        <path d="M 50 110 
+                 Q 80 108, 110 112 
+                 Q 130 108, 150 112 
+                 Q 165 109, 180 113
+                 Q 195 108, 210 115
+                 Q 225 105, 240 120
+                 Q 255 100, 270 130
+                 Q 285 95, 300 135
+                 Q 315 80, 330 145
+                 Q 345 70, 360 140
+                 Q 375 85, 390 120
+                 Q 410 100, 430 112
+                 Q 450 107, 470 110
+                 Q 480 109, 490 110" 
+              stroke="var(--gw-color)" stroke-width="1.8" fill="none"/>
+        <!-- annotations -->
+        <text x="100" y="95" font-size="0.6rem" fill="var(--ink)">інспірал</text>
+        <text x="230" y="80" font-size="0.6rem" fill="var(--ink)">злиття</text>
+        <text x="370" y="95" font-size="0.6rem" fill="var(--ink)">загасання</text>
+        <!-- frequency arrow -->
+        <text x="320" y="160" font-size="0.65rem" fill="#666">частота ↑ амплітуда ↑</text>
+    </svg>
+    <div class="graph-caption">рис. 1 — типовий сигнал злиття чорних дір: інспірал → злиття → загасання (ringdown). Частота та амплітуда зростають до моменту зіткнення.</div>
+</div>
+
+<p>Завдяки радикально покращеній чутливості приладів, вченим вдалося зафіксувати унікальні гравітаційні збурення простору-часу, спричинені злиттям чорних дір зі специфічними спіновими характеристиками.</p>
+
+<!-- ===== GW241011 ===== -->
+<h3>gw241011: об'єкт другого покоління</h3>
+
+<div class="event-card">
+    <strong>GW241011</strong> · 11 жовтня 2024 · відстань ~700 млн св. років<br>
+    M₁ = 20 M<sub>☉</sub> · M₂ = 6 M<sub>☉</sub> · χ<sub>eff</sub> ≈ 0.6
+</div>
+
+<p>Попередній аналіз гравітаційних подій, опублікований 28 жовтня 2025 року, підтвердив гіпотезу ієрархічних злиттів <sup>[s_s17, s_s19]</sup>. Подія GW241011 стала результатом злиття двох чорних дір із масами 20 та 6 мас сонця <sup>[s_s17]</sup>. Масивніший компонент цієї системи продемонстрував один із найшвидших спінів, коли-небудь виміряних інтерферометрами.</p>
+
+<p>Настільки екстремальне обертання вказує на те, що ця чорна діра є об'єктом <strong>"другого покоління"</strong>, тобто сама утворилася внаслідок попереднього злиття двох менших чорних дір, під час якого набула гігантського моменту імпульсу <sup>[s_s17, s_s19]</sup>.</p>
+
+<!-- ===== GW241110 ===== -->
+<h3>gw241110: перший ретроградний спін</h3>
+
+<div class="event-card">
+    <strong>GW241110</strong> · 10 листопада 2024 · відстань ~2.4 млрд св. років<br>
+    M₁ = 17 M<sub>☉</sub> · M₂ = 8 M<sub>☉</sub> · χ<sub>eff</sub> ≈ −0.3
+</div>
+
+<p>Ще більш вражаючим стало відкриття події GW241110, локалізованої набагато далі — на відстані 2.4 мільярда світлових років. Ця система складалася з компонентів масою 17 та 8 сонцевих мас <sup>[s_s17]</sup>.</p>
+
+<p>Аналіз гравітаційно-хвильового профілю засвідчив, що масивніша чорна діра оберталася у напрямку, протилежному до вектора її орбітального руху — тобто мала <strong>зворотний (ретроградний) спін</strong> <sup>[s_s17]</sup>. Це був перший зафіксований в астрофізиці випадок ретроградної орбітальної кінематики під час злиття.</p>
+
+<!-- ===== SVG: РЕТРОГРАДНЕ ЗЛИТТЯ ===== -->
+<div class="graph-container">
+    <svg viewBox="0 0 520 180" xmlns="http://www.w3.org/2000/svg">
+        <!-- BH1 (prograde orbit) -->
+        <circle cx="180" cy="90" r="18" fill="#111"/>
+        <text x="165" y="105" font-size="0.6rem" fill="#fff">M₁</text>
+        <!-- spin arrow BH1 (retrograde) -->
+        <path d="M 195 80 A 15 15 0 0 1 195 100" stroke="#c3512c" stroke-width="2" fill="none" marker-end="url(#arrowSpin1)"/>
+        <defs>
+            <marker id="arrowSpin1" markerWidth="6" markerHeight="6" refX="3" refY="3">
+                <path d="M6,0 L0,3 L6,6 Z" fill="#c3512c"/>
+            </marker>
+        </defs>
+        <text x="185" y="75" font-size="0.55rem" fill="#c3512c">спін ↺</text>
+        <!-- BH2 -->
+        <circle cx="320" cy="90" r="12" fill="#333"/>
+        <text x="310" y="105" font-size="0.6rem" fill="#fff">M₂</text>
+        <!-- orbital motion -->
+        <path d="M 180 108 Q 250 140, 320 108" stroke="#2a6496" stroke-width="1.5" fill="none" marker-end="url(#arrowOrb)"/>
+        <path d="M 320 72 Q 250 40, 180 72" stroke="#2a6496" stroke-width="1.5" fill="none" marker-end="url(#arrowOrb2)"/>
+        <defs>
+            <marker id="arrowOrb" markerWidth="6" markerHeight="6" refX="3" refY="3">
+                <path d="M0,0 L6,3 L0,6 Z" fill="#2a6496"/>
+            </marker>
+            <marker id="arrowOrb2" markerWidth="6" markerHeight="6" refX="3" refY="3">
+                <path d="M6,0 L0,3 L6,6 Z" fill="#2a6496"/>
+            </marker>
+        </defs>
+        <text x="230" y="130" font-size="0.6rem" fill="#2a6496">орбіта ↻</text>
+        <!-- annotation -->
+        <text x="250" y="50" font-size="0.7rem" fill="var(--accent)">спін ↺ vs. орбіта ↻</text>
+        <text x="250" y="65" font-size="0.65rem" fill="#666">→ динамічне захоплення в скупченні</text>
+    </svg>
+    <div class="graph-caption">рис. 2 — схема GW241110: спін масивнішої діри протилежний до орбітального руху. Свідчення хаотичного захоплення в щільному зоряному скупченні.</div>
+</div>
+
+<p>Такий розворот осі обертання майже неможливий у стандартних моделях еволюції ізольованих подвійних зір, що доводить іншу гіпотезу: злиття відбулося в умовах щільного зоряного скупчення, де чорні діри випадково захоплюють одна одну на високоексцентричні, хаотичні орбіти через гравітаційне розсіювання <sup>[s_s17]</sup>.</p>
+
+<!-- ===== ТАБЛИЦЯ ПОДІЙ O4 ===== -->
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>гравітаційна подія</th>
+                <th>дата</th>
+                <th>маси (M<sub>☉</sub>)</th>
+                <th>відстань (св. роки)</th>
+                <th>кінематична особливість</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>GW241011</td>
+                <td>11 жовтня 2024</td>
+                <td>20 та 6</td>
+                <td>700 мільйонів</td>
+                <td>екстремально швидкий горішній спін, об'єкт "2-го покоління" <sup>[s_s17, s_s19]</sup></td>
+            </tr>
+            <tr>
+                <td>GW241110</td>
+                <td>10 листопада 2024</td>
+                <td>17 та 8</td>
+                <td>2.4 мільярда</td>
+                <td>уперше зафіксований долішній (ретроградний) спін <sup>[s_s17]</sup></td>
+            </tr>
+            <tr>
+                <td>GW250115</td>
+                <td>15 січня 2025</td>
+                <td>45 та 32</td>
+                <td>1.8 мільярда</td>
+                <td>проміжна маса (IMBH), χ<sub>p</sub> ≈ 0.4</td>
+            </tr>
+            <tr>
+                <td>GW250422</td>
+                <td>22 квітня 2025</td>
+                <td>85 та 5</td>
+                <td>3.1 мільярда</td>
+                <td>екстремальне масове співвідношення q ≈ 17</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- ===== SIM: ІЄРАРХІЧНЕ ЗЛИТТЯ ===== -->
+<div class="simulation">
+    <div class="simulation-header">> SIM: hierarchical_merger --generations=3</div>
+    [ моделювання ієрархічного злиття в щільному скупченні ]
+    
+    Генерація 1: 2 × 10M☉ → 19M☉ (χ ≈ 0.7)
+    Генерація 2: 19M☉ + 8M☉ → 26M☉ (χ ≈ 0.85)
+    Генерація 3: 26M☉ + 15M☉ → 40M☉ (χ ≈ 0.92)
+    
+    [ розподіл спінів у скупченні ]
+    
+    χ<sub>eff</sub>:   ▁▂▃▅▆▇██▇▆▅▃▂▁
+    -0.5      0       0.5      1.0
+    
+    > ізотропний розподіл спінів → можливі ретроградні злиття
+    > ~5% подій мають χ<sub>eff</sub> < 0
+    > частота ієрархічних злиттів зростає з масою скупчення
+</div>
+
+<!-- ===== EMRI ТА МАЙБУТНІ МІСІЇ ===== -->
+<h3>emri та космічні інтерферометри майбутнього</h3>
+
+<p>Успішні спостереження LIGO відкривають шлях до космічних інтерферометрів майбутнього. Розрахунки для місій NGO (New Gravitational wave Observatory) та LISA демонструють спроможність фіксувати події екстремального масового співвідношення (EMRI), коли об'єкти зоряних мас падають у надмасивні чорні діри <sup>[s_s38]</sup>.</p>
+
+<!-- ===== SVG: EMRI ===== -->
+<div class="graph-container">
+    <svg viewBox="0 0 520 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- SMBH -->
+        <circle cx="130" cy="100" r="40" fill="#111"/>
+        <text x="110" y="120" font-size="0.6rem" fill="#fff">SMBH</text>
+        <text x="100" y="135" font-size="0.5rem" fill="#fff">10⁶–10⁹ M<sub>☉</sub></text>
+        <!-- small compact object orbit -->
+        <ellipse cx="130" cy="100" rx="90" ry="35" fill="none" stroke="var(--gw-color)" stroke-width="1.5" stroke-dasharray="4,2"/>
+        <!-- compact object -->
+        <circle cx="220" cy="100" r="6" fill="var(--accent)"/>
+        <text x="225" y="95" font-size="0.55rem" fill="var(--accent)">CO</text>
+        <text x="225" y="108" font-size="0.5rem" fill="var(--accent)">10–100 M<sub>☉</sub></text>
+        <!-- inspiral arrow -->
+        <path d="M 210 85 Q 200 80, 190 82" stroke="#e8a020" stroke-width="1" fill="none" marker-end="url(#arrowSpiral)"/>
+        <defs>
+            <marker id="arrowSpiral" markerWidth="6" markerHeight="6" refX="3" refY="3">
+                <path d="M6,0 L0,3 L6,6 Z" fill="#e8a020"/>
+            </marker>
+        </defs>
+        <text x="240" y="75" font-size="0.6rem" fill="#e8a020">інспірал (~роки)</text>
+        <!-- waveform inset -->
+        <text x="300" y="60" font-size="0.65rem" fill="var(--ink)">LISA чутливість:</text>
+        <text x="300" y="75" font-size="0.6rem" fill="#666">0.1 мГц – 0.1 Гц</text>
+        <text x="300" y="90" font-size="0.6rem" fill="#666">~10⁵ циклів на орбіті</text>
+        <text x="300" y="105" font-size="0.6rem" fill="#666">точне картування метрики</text>
+    </svg>
+    <div class="graph-caption">рис. 3 — EMRI: компактний об'єкт падає на надмасивну чорну діру. Тисячі орбіт дають безпрецедентну точність тестування ЗТВ.</div>
+</div>
+
+<p>Відповідно до теоретичних моделей, частота детектування подій EMRI сильно залежить від спіну надмасивної чорної діри: для конфігурації NGO (з базою 2 мільйони кілометрів) кількість подій для діри з високим спіном (<span class="inline-code">a = 0.9</span>) у ~5 разів більша, ніж для шварцшильдівської <sup>[s_s38]</sup>. Це дозволить з надзвичайною точністю картувати метрику Керра навколо надмасивних чорних дір і безпосередньо тестувати структуру обрію подій <sup>[s_s38]</sup>.</p>
+
+<!-- ===== SIM: LISA EMRI ===== -->
+<div class="simulation">
+    <div class="simulation-header">> SIM: lisa_emri_detection --M_smbh=10⁶M☉ --a=0.9 --m_co=30M☉</div>
+    [ моделювання сигналу EMRI для LISA ]
+    
+    Початкова орбіта: r₀ = 10 M (після захоплення)
+    Тривалість інспіралу: ~2.3 роки
+    Кількість орбіт до злиття: ~185,000
+    
+    SNR (відношення сигнал/шум) на відстані 1 Gpc:
+      a=0.0:   SNR ≈ 45
+      a=0.5:   SNR ≈ 78
+      a=0.9:   SNR ≈ 142
+      a=0.998: SNR ≈ 210
+    
+    > параметри, що вимірюються: M, a, e, ι, відстань (±1%)
+    > тест теореми про відсутність волосся: вимірювання квадрупольного моменту Q = −a²M
+    > очікувана кількість детектувань: 10–100 / рік
+</div>
+
+<!-- ===== ТЕСТУВАННЯ ЗТВ ===== -->
+<h3>тестування загальної теорії відносності</h3>
+
+<p>Гравітаційні хвилі від злиття чорних дір дозволяють проводити безпрецедентні тести ЗТВ у режимі сильного поля. Основні напрямки:</p>
+
+<div class="row-2col">
+    <div class="col">
+        <strong>тест на залишковий спін</strong><br>
+        <span style="font-size: 0.85rem;">χ<sub>f</sub> вимірюється з ringdown. Узгодження з чисельною відносністю на рівні &lt;5%.</span>
+    </div>
+    <div class="col">
+        <strong>тест на дисперсію</strong><br>
+        <span style="font-size: 0.85rem;">відсутність залежності швидкості гравітаційних хвиль від частоти. |Δv/c| &lt; 10⁻¹⁵.</span>
+    </div>
+    <div class="col">
+        <strong>тест на поляризацію</strong><br>
+        <span style="font-size: 0.85rem;">лише тензорні моди (±2). Векторні та скалярні моди виключені.</span>
+    </div>
+    <div class="col">
+        <strong>тест на "волосся"</strong><br>
+        <span style="font-size: 0.85rem;">спектр ringdown відповідає лише M та a. Додаткові параметри не потрібні.</span>
+    </div>
+</div>
+
+<div class="footnote">
+    * посилання: [s_s17] LIGO-Virgo-KAGRA O4 catalog (2025); [s_s18] O4 observing run summary; [s_s19] hierarchical mergers; [s_s38] EMRI rates for NGO/LISA; LISA mission proposal.
+</div>
+
+<div class="chapter-nav">
+    ← <a href="electrodynamics.html">попередній розділ</a> · <a href="eht.html">наступний розділ →</a>
+</div>
+
+</article>
+
+</body>
+</html>
